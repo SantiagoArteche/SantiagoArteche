@@ -82,14 +82,15 @@ export function heroSvg(theme) {
   const legend = [["orange", "Me"], ["blue", "What I do"], ["aqua", "What I use"]]
     .map(([ink, text], i) => {
       const x = [2, 62, 164][i];
-      return `<rect x="${x}" y="277" width="14" height="14" rx="3" fill="${t[ink]}"/><text x="${x + 21}" y="289" font-size="14" fill="${t.muted}">${text}</text>`;
+      return `<rect x="${x}" y="291" width="14" height="14" rx="3" fill="${t[ink]}"/><text x="${x + 21}" y="303" font-size="14" fill="${t.muted}">${text}</text>`;
     })
     .join("");
 
   const style = `.p{animation:print .35s ease-out both}@keyframes print{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.p{animation:none}}`;
-  return page(343, "Santiago Arteche, software developer, as a crossword", style, `<text font-weight="700" fill="${t.text}" font-size="50"><tspan x="0" y="100">Santiago</tspan><tspan x="0" y="154">Arteche</tspan></text>
+  return page(343, "Santiago Arteche, software developer focused on backend and devops, as a crossword", style, `<text font-weight="700" fill="${t.text}" font-size="50"><tspan x="0" y="100">Santiago</tspan><tspan x="0" y="154">Arteche</tspan></text>
 <text x="1" y="200" font-size="22" fill="${t.text}">Software developer</text>
-<text x="1" y="229" font-size="16" fill="${t.muted}">Rosario, Argentina</text>
+<text x="1" y="227" font-size="17" fill="${t.text}">Focused on backend and devops</text>
+<text x="1" y="253" font-size="16" fill="${t.muted}">Rosario, Argentina</text>
 ${legend}
 ${grid.join("\n")}`);
 }

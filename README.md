@@ -3,7 +3,7 @@
   <img src="assets/hero-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, Java, Spring, React, Postgres and Docker">
 </picture>
 
-I am a **software developer** at a company that builds ERP software. I write code and review pull requests most days.
+I am a **software developer** focused on **backend and devops**, at a company that builds ERP software. I write code and review pull requests most days.
 
 [Portfolio](https://portfolioarteche.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/santiago-arteche/)
 
@@ -72,7 +72,7 @@ I am a **software developer** at a company that builds ERP software. I write cod
 
 ### Sobre mí
 
-Soy **desarrollador de software** en una empresa que hace software ERP. Escribo código y reviso pull requests casi todos los días. Soy de Rosario, Argentina.
+Soy **desarrollador de software**, enfocado en **backend y devops**, en una empresa que hace software ERP. Escribo código y reviso pull requests casi todos los días. Soy de Rosario, Argentina.
 
 ### Pull requests
 
