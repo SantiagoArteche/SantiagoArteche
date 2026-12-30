@@ -1,9 +1,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Crossword made of the words Santiago, backend, tech lead, devops, TypeScript, Node, Java, Spring, React and Docker">
+  <img src="assets/hero-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, Java, Spring, React, Postgres and Docker">
 </picture>
 
-I work as **backend developer, tech lead and devops** at a company that builds ERP software. I write services, review most days, and look after what happens to the code once it is merged.
+I am a **software developer** at a company that builds ERP software. I write code and review pull requests most days.
 
 [Portfolio](https://portfolioarteche.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/santiago-arteche/)
 
@@ -12,19 +12,19 @@ I work as **backend developer, tech lead and devops** at a company that builds E
 
 | Across | |
 | :-- | :-- |
-| **2** | Boot included: the framework behind my Java APIs. *(6)* |
-| **5** | I have used it for APIs, data structures and even a desktop app. *(4)* |
+| **5** | "It works on my machine", so we ship the machine. *(6)* |
 | **7** | JavaScript, but it tells you before production does. *(10)* |
-| **8** | The part of my job that starts after the merge. *(6)* |
-| **9** | "It works on my machine", so we ship the machine. *(6)* |
+| **8** | I have used it for APIs, data structures and even a desktop app. *(4)* |
+| **9** | Where my TypeScript runs, with Nest or Express on top. *(4)* |
+| **10** | My pick when a project of mine needs a face. *(5)* |
 
 | Down | |
 | :-- | :-- |
-| **1** | The side of the app that nobody sees and where I spend my day. *(7)* |
-| **2** | The one writing this. *(8)* |
-| **3** | My pick when a project of mine needs a face. *(5)* |
-| **4** | Where my TypeScript runs, with Nest or Express on top. *(4)* |
-| **6** | Fewer lines written, more pull requests read. *(4, 4)* |
+| **1** | The elephant in my database. *(8)* |
+| **2** | Turns coffee and unclear tickets into pull requests. *(9)* |
+| **3** | The one writing this. *(8)* |
+| **4** | What I make. It is never finished, only released. *(8)* |
+| **6** | Boot included: the framework behind my Java APIs. *(6)* |
 
 </details>
 
@@ -58,7 +58,7 @@ I work as **backend developer, tech lead and devops** at a company that builds E
 - **Backend:** Node, NestJS, Express, Spring Boot, FastAPI
 - **Frontend:** React, Angular, Tailwind CSS
 - **Data:** PostgreSQL, MySQL, MongoDB
-- **Devops:** Docker, Linux, GitHub Actions
+- **Tools:** Docker, Linux, GitHub Actions
 
 ## Things I have built
 
@@ -72,7 +72,7 @@ I work as **backend developer, tech lead and devops** at a company that builds E
 
 ### Sobre mí
 
-Trabajo como **desarrollador backend, tech lead y devops** en una empresa que hace software ERP. Escribo servicios, reviso código casi todos los días y me ocupo de lo que pasa después del merge. Soy de Rosario, Argentina.
+Soy **desarrollador de software** en una empresa que hace software ERP. Escribo código y reviso pull requests casi todos los días. Soy de Rosario, Argentina.
 
 ### Pull requests
 
@@ -94,7 +94,7 @@ Trabajo como **desarrollador backend, tech lead y devops** en una empresa que ha
 - **Backend:** Node, NestJS, Express, Spring Boot, FastAPI
 - **Frontend:** React, Angular, Tailwind CSS
 - **Datos:** PostgreSQL, MySQL, MongoDB
-- **Devops:** Docker, Linux, GitHub Actions
+- **Herramientas:** Docker, Linux, GitHub Actions
 
 ### Cosas que hice
 

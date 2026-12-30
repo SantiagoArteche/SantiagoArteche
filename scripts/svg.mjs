@@ -24,16 +24,16 @@ ${body}
 
 // [word, row, column, direction, ink], in the order in which they are printed.
 const WORDS = [
-  ["SANTIAGO", 0, 7, "down", "me"],
-  ["BACKEND", 0, 3, "down", "role"],
-  ["TECHLEAD", 2, 5, "down", "role"],
-  ["DEVOPS", 7, 4, "across", "role"],
-  ["TYPESCRIPT", 4, 0, "across", "stack"],
-  ["NODE", 0, 11, "down", "stack"],
-  ["JAVA", 1, 0, "across", "stack"],
-  ["SPRING", 0, 7, "across", "stack"],
-  ["REACT", 0, 9, "down", "stack"],
-  ["DOCKER", 9, 5, "across", "stack"],
+  ["SANTIAGO", 0, 10, "down", "me"],
+  ["SOFTWARE", 0, 12, "down", "role"],
+  ["DEVELOPER", 0, 4, "down", "role"],
+  ["TYPESCRIPT", 3, 1, "across", "stack"],
+  ["NODE", 7, 9, "across", "stack"],
+  ["JAVA", 5, 9, "across", "stack"],
+  ["SPRING", 1, 7, "down", "stack"],
+  ["REACT", 8, 4, "across", "stack"],
+  ["POSTGRES", 0, 1, "down", "stack"],
+  ["DOCKER", 1, 0, "across", "stack"],
 ];
 const INKS = { me: "orange", role: "blue", stack: "aqua" };
 
@@ -82,14 +82,14 @@ export function heroSvg(theme) {
   const legend = [["orange", "Me"], ["blue", "What I do"], ["aqua", "What I use"]]
     .map(([ink, text], i) => {
       const x = [2, 62, 164][i];
-      return `<rect x="${x}" y="313" width="14" height="14" rx="3" fill="${t[ink]}"/><text x="${x + 21}" y="325" font-size="14" fill="${t.muted}">${text}</text>`;
+      return `<rect x="${x}" y="277" width="14" height="14" rx="3" fill="${t[ink]}"/><text x="${x + 21}" y="289" font-size="14" fill="${t.muted}">${text}</text>`;
     })
     .join("");
 
   const style = `.p{animation:print .35s ease-out both}@keyframes print{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.p{animation:none}}`;
-  return page(378, "Santiago Arteche: backend, tech lead and devops, as a crossword", style, `<text font-weight="700" fill="${t.text}" font-size="50"><tspan x="0" y="112">Santiago</tspan><tspan x="0" y="166">Arteche</tspan></text>
-<text font-size="20" fill="${t.text}"><tspan x="1" y="212">Backend, tech lead</tspan><tspan x="1" y="239">and devops</tspan></text>
-<text x="1" y="272" font-size="16" fill="${t.muted}">Rosario, Argentina</text>
+  return page(343, "Santiago Arteche, software developer, as a crossword", style, `<text font-weight="700" fill="${t.text}" font-size="50"><tspan x="0" y="100">Santiago</tspan><tspan x="0" y="154">Arteche</tspan></text>
+<text x="1" y="200" font-size="22" fill="${t.text}">Software developer</text>
+<text x="1" y="229" font-size="16" fill="${t.muted}">Rosario, Argentina</text>
 ${legend}
 ${grid.join("\n")}`);
 }
