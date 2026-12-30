@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 224" width="840" height="224" role="img" aria-label="Main language of my public repositories: JavaScript 21, TypeScript 19, Java 11, Python 6, HTML 4, PHP 2">
+<title>Main language of my public repositories: JavaScript 21, TypeScript 19, Java 11, Python 6, HTML 4, PHP 2</title>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}</style>
+<text x="0" y="22" font-size="18" font-weight="600" fill="#1f2328">Main language of my 64 public repositories</text>
+<text x="92" y="59" font-size="16" text-anchor="end" fill="#1f2328">JavaScript</text><path d="M104 44h682q4 0 4 4v12q0 4 -4 4h-682z" fill="#257de0"/><text x="799" y="59.5" font-size="16" font-weight="600" fill="#1f2328">21</text>
+<text x="92" y="89" font-size="16" text-anchor="end" fill="#1f2328">TypeScript</text><path d="M104 74h616.6666666666666q4 0 4 4v12q0 4 -4 4h-616.6666666666666z" fill="#257de0"/><text x="733.6666666666666" y="89.5" font-size="16" font-weight="600" fill="#1f2328">19</text>
+<text x="92" y="119" font-size="16" text-anchor="end" fill="#1f2328">Java</text><path d="M104 104h355.33333333333337q4 0 4 4v12q0 4 -4 4h-355.33333333333337z" fill="#257de0"/><text x="472.33333333333337" y="119.5" font-size="16" font-weight="600" fill="#1f2328">11</text>
+<text x="92" y="149" font-size="16" text-anchor="end" fill="#1f2328">Python</text><path d="M104 134h192q4 0 4 4v12q0 4 -4 4h-192z" fill="#257de0"/><text x="309" y="149.5" font-size="16" font-weight="600" fill="#1f2328">6</text>
+<text x="92" y="179" font-size="16" text-anchor="end" fill="#1f2328">HTML</text><path d="M104 164h126.66666666666666q4 0 4 4v12q0 4 -4 4h-126.66666666666666z" fill="#257de0"/><text x="243.66666666666666" y="179.5" font-size="16" font-weight="600" fill="#1f2328">4</text>
+<text x="92" y="209" font-size="16" text-anchor="end" fill="#1f2328">PHP</text><path d="M104 194h61.33333333333333q4 0 4 4v12q0 4 -4 4h-61.33333333333333z" fill="#257de0"/><text x="178.33333333333331" y="209.5" font-size="16" font-weight="600" fill="#1f2328">2</text>
+</svg>
