@@ -60,13 +60,6 @@ I am a **software developer** focused on **backend and devops**, at a company th
 - **Data:** PostgreSQL, MySQL, MongoDB
 - **Tools:** AWS, Docker, Linux, GitHub Actions
 
-## Things I have built
-
-- **[Tintas Cruzadas](https://github.com/SantiagoArteche/crossword)** ([play](https://tintas-cruzadas-delta.vercel.app)): themed crosswords in Spanish and English, where every theme is an ink and the colours mix when two words cross. The image at the top borrows the idea. NestJS, React, PostgreSQL.
-- **[Fitness del Sur](https://github.com/SantiagoArteche/fitness-del-sur)** ([site](https://fitness-del-sur.vercel.app/)): a gym management app for students, teachers and classes, documented from requirements to test plan. React, Express, MongoDB.
-- **[Task management API](https://github.com/SantiagoArteche/ober-api)**: projects and tasks, with authentication, Swagger docs and tests. It has an [Angular client](https://github.com/SantiagoArteche/ober-front). Express, MongoDB.
-- **[E-learning API](https://github.com/SantiagoArteche/e-learning-api)**: Java with Spring Boot, JPA and MySQL.
-
 <details>
 <summary><b>Leer en español</b></summary>
 
@@ -95,12 +88,5 @@ Soy **desarrollador de software**, enfocado en **backend y devops**, en una empr
 - **Frontend:** React, Angular, Tailwind CSS
 - **Datos:** PostgreSQL, MySQL, MongoDB
 - **Herramientas:** AWS, Docker, Linux, GitHub Actions
-
-### Cosas que hice
-
-- **[Tintas Cruzadas](https://github.com/SantiagoArteche/crossword)** ([jugar](https://tintas-cruzadas-delta.vercel.app)): crucigramas temáticos en español e inglés. Cada tema es una tinta y los colores se mezclan donde se cruzan dos palabras. NestJS, React, PostgreSQL.
-- **[Fitness del Sur](https://github.com/SantiagoArteche/fitness-del-sur)** ([sitio](https://fitness-del-sur.vercel.app/)): gestión de alumnos, profesores y clases de un gimnasio, documentada desde los requerimientos hasta el plan de pruebas. React, Express, MongoDB.
-- **[API de gestión de tareas](https://github.com/SantiagoArteche/ober-api)**: proyectos y tareas, con autenticación, documentación en Swagger y tests. Tiene un [cliente en Angular](https://github.com/SantiagoArteche/ober-front). Express, MongoDB.
-- **[API de e-learning](https://github.com/SantiagoArteche/e-learning-api)**: Java con Spring Boot, JPA y MySQL.
 
 </details>
