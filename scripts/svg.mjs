@@ -25,15 +25,15 @@ ${body}
 // [word, row, column, direction, ink], in the order in which they are printed.
 const WORDS = [
   ["SANTIAGO", 0, 10, "down", "me"],
-  ["SOFTWARE", 0, 12, "down", "role"],
-  ["DEVELOPER", 0, 4, "down", "role"],
-  ["TYPESCRIPT", 3, 1, "across", "stack"],
+  ["SOFTWARE", 1, 3, "down", "role"],
+  ["DEVELOPER", 8, 0, "across", "role"],
+  ["TYPESCRIPT", 4, 3, "across", "stack"],
   ["NODE", 7, 9, "across", "stack"],
   ["AWS", 0, 8, "across", "stack"],
-  ["SPRING", 1, 7, "down", "stack"],
-  ["REACT", 8, 4, "across", "stack"],
-  ["POSTGRES", 0, 1, "down", "stack"],
-  ["DOCKER", 1, 0, "across", "stack"],
+  ["DOCKER", 1, 1, "down", "stack"],
+  ["POSTGRES", 1, 12, "down", "stack"],
+  ["MYSQL", 2, 7, "down", "stack"],
+  ["REACT", 6, 1, "across", "stack"],
 ];
 const INKS = { me: "orange", role: "blue", stack: "aqua" };
 

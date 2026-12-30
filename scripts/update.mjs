@@ -84,7 +84,7 @@ function assertNotShrunk(before, after) {
 function render(s) {
   mkdirSync("assets", { recursive: true });
   for (const theme of ["light", "dark"]) {
-    writeFileSync(`assets/hero-${theme}.svg`, heroSvg(theme));
+    writeFileSync(`assets/crossword-${theme}.svg`, heroSvg(theme));
     writeFileSync(`assets/stats-${theme}.svg`, statsSvg(theme, s));
     writeFileSync(`assets/languages-${theme}.svg`, languagesSvg(theme, s));
   }

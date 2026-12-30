@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, Spring, React, Postgres, Docker and AWS">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/crossword-dark.svg">
+  <img src="assets/crossword-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, React, Postgres, MySQL, Docker and AWS">
 </picture>
 
 I am a **software developer** focused on **backend and devops**, at a company that builds ERP software. I write code and review pull requests most days.
@@ -12,19 +12,19 @@ I am a **software developer** focused on **backend and devops**, at a company th
 
 | Across | |
 | :-- | :-- |
-| **3** | Somebody else's computers, with my deploys on them. *(3)* |
-| **6** | "It works on my machine", so we ship the machine. *(6)* |
-| **8** | JavaScript, but it tells you before production does. *(10)* |
+| **1** | Somebody else's computers, with my deploys on them. *(3)* |
+| **7** | JavaScript, but it tells you before production does. *(10)* |
+| **8** | My pick when a project of mine needs a face. *(5)* |
 | **9** | Where my TypeScript runs, with Nest or Express on top. *(4)* |
-| **10** | My pick when a project of mine needs a face. *(5)* |
+| **10** | Turns coffee and unclear tickets into pull requests. *(9)* |
 
 | Down | |
 | :-- | :-- |
-| **1** | The elephant in my database. *(8)* |
-| **2** | Turns coffee and unclear tickets into pull requests. *(9)* |
-| **4** | The one writing this. *(8)* |
-| **5** | What I make. It is never finished, only released. *(8)* |
-| **7** | Boot included: the framework behind my Java APIs. *(6)* |
+| **2** | The one writing this. *(8)* |
+| **3** | "It works on my machine", so we ship the machine. *(6)* |
+| **4** | What I make. It is never finished, only released. *(8)* |
+| **5** | The elephant in my database. *(8)* |
+| **6** | The other database, the one with the dolphin. *(5)* |
 
 </details>
 
