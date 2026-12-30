@@ -29,7 +29,7 @@ const WORDS = [
   ["DEVELOPER", 0, 4, "down", "role"],
   ["TYPESCRIPT", 3, 1, "across", "stack"],
   ["NODE", 7, 9, "across", "stack"],
-  ["JAVA", 5, 9, "across", "stack"],
+  ["AWS", 0, 8, "across", "stack"],
   ["SPRING", 1, 7, "down", "stack"],
   ["REACT", 8, 4, "across", "stack"],
   ["POSTGRES", 0, 1, "down", "stack"],

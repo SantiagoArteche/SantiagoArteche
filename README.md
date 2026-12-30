@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, Java, Spring, React, Postgres and Docker">
+  <img src="assets/hero-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, Spring, React, Postgres, Docker and AWS">
 </picture>
 
 I am a **software developer** focused on **backend and devops**, at a company that builds ERP software. I write code and review pull requests most days.
@@ -12,9 +12,9 @@ I am a **software developer** focused on **backend and devops**, at a company th
 
 | Across | |
 | :-- | :-- |
-| **5** | "It works on my machine", so we ship the machine. *(6)* |
-| **7** | JavaScript, but it tells you before production does. *(10)* |
-| **8** | I have used it for APIs, data structures and even a desktop app. *(4)* |
+| **3** | Somebody else's computers, with my deploys on them. *(3)* |
+| **6** | "It works on my machine", so we ship the machine. *(6)* |
+| **8** | JavaScript, but it tells you before production does. *(10)* |
 | **9** | Where my TypeScript runs, with Nest or Express on top. *(4)* |
 | **10** | My pick when a project of mine needs a face. *(5)* |
 
@@ -22,9 +22,9 @@ I am a **software developer** focused on **backend and devops**, at a company th
 | :-- | :-- |
 | **1** | The elephant in my database. *(8)* |
 | **2** | Turns coffee and unclear tickets into pull requests. *(9)* |
-| **3** | The one writing this. *(8)* |
-| **4** | What I make. It is never finished, only released. *(8)* |
-| **6** | Boot included: the framework behind my Java APIs. *(6)* |
+| **4** | The one writing this. *(8)* |
+| **5** | What I make. It is never finished, only released. *(8)* |
+| **7** | Boot included: the framework behind my Java APIs. *(6)* |
 
 </details>
 
@@ -58,7 +58,7 @@ I am a **software developer** focused on **backend and devops**, at a company th
 - **Backend:** Node, NestJS, Express, Spring Boot, FastAPI
 - **Frontend:** React, Angular, Tailwind CSS
 - **Data:** PostgreSQL, MySQL, MongoDB
-- **Tools:** Docker, Linux, GitHub Actions
+- **Tools:** AWS, Docker, Linux, GitHub Actions
 
 ## Things I have built
 
@@ -94,7 +94,7 @@ Soy **desarrollador de software**, enfocado en **backend y devops**, en una empr
 - **Backend:** Node, NestJS, Express, Spring Boot, FastAPI
 - **Frontend:** React, Angular, Tailwind CSS
 - **Datos:** PostgreSQL, MySQL, MongoDB
-- **Herramientas:** Docker, Linux, GitHub Actions
+- **Herramientas:** AWS, Docker, Linux, GitHub Actions
 
 ### Cosas que hice
 
