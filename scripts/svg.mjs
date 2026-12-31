@@ -115,10 +115,10 @@ const bar = (x, y, w, h, fill) => {
 
 export function statsSvg(theme, s) {
   const t = THEMES[theme];
-  const opened = sum(s.months, "created");
-  const reviewed = sum(s.months, "reviewed");
-  const merged = sum(s.months, "merged");
-  const period = `Last ${s.months.length} months`;
+  const lastYear = s.months.slice(-12);
+  const opened = sum(lastYear, "created");
+  const reviewed = sum(lastYear, "reviewed");
+  const merged = sum(lastYear, "merged");
   const figures = [
     [fmt(reviewed), "PRs reviewed"],
     [fmt(opened), "PRs opened"],
@@ -128,7 +128,7 @@ export function statsSvg(theme, s) {
     .map(([value, label], i) => `<text x="${i * 212}" y="76" font-size="40" font-weight="700" fill="${t.text}">${value}</text><text x="${i * 212 + 1}" y="101" font-size="16" fill="${t.muted}">${label}</text>`)
     .join("\n");
 
-  const L = 36, TOP = 180, H = 170, BASE = TOP + H;
+  const L = 36, TOP = 212, H = 170, BASE = TOP + H;
   const peak = Math.max(1, ...s.months.flatMap((m) => [m.created, m.reviewed]));
   const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((n) => peak / n <= 4) ?? 2000;
   const max = Math.ceil(peak / step) * step;
@@ -162,9 +162,10 @@ export function statsSvg(theme, s) {
     })
     .join("\n");
 
-  const legend = `<rect x="0" y="136" width="14" height="14" rx="3" fill="${t.blue}"/><text x="21" y="148" font-size="14" fill="${t.muted}">PRs reviewed</text><rect x="126" y="136" width="14" height="14" rx="3" fill="${t.orange}"/><text x="147" y="148" font-size="14" fill="${t.muted}">PRs opened</text>`;
+  const legend = `<rect x="0" y="168" width="14" height="14" rx="3" fill="${t.blue}"/><text x="21" y="180" font-size="14" fill="${t.muted}">PRs reviewed</text><rect x="126" y="168" width="14" height="14" rx="3" fill="${t.orange}"/><text x="147" y="180" font-size="14" fill="${t.muted}">PRs opened</text>`;
 
-  return page(392, `${period}: ${fmt(reviewed)} pull requests reviewed and ${fmt(opened)} opened`, "", `<text x="0" y="22" font-size="18" font-weight="600" fill="${t.text}">${period}</text>
+  return page(424, `Last 12 months: ${fmt(reviewed)} pull requests reviewed and ${fmt(opened)} opened`, "", `<text x="0" y="22" font-size="18" font-weight="600" fill="${t.text}">Last 12 months</text>
+<text x="0" y="148" font-size="18" font-weight="600" fill="${t.text}">Month by month, last ${s.months.length} months</text>
 ${figures}
 ${legend}
 ${grid}

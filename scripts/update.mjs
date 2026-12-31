@@ -77,7 +77,7 @@ async function collect() {
   }
   const { total_count: commits } = await search(
     "commits",
-    `author:${USER} author-date:>=${months[0].month}-01`,
+    `author:${USER} author-date:>=${months.at(-12).month}-01`,
   );
 
   const repos = await search("repositories", `user:${USER} is:public`, 100);
@@ -115,8 +115,8 @@ function assertNotShrunk(before, after) {
 function render(s) {
   mkdirSync("assets", { recursive: true });
   for (const theme of ["light", "dark"]) {
-    writeFileSync(`assets/crossword-${theme}.svg`, heroSvg(theme));
-    writeFileSync(`assets/stats-${theme}.svg`, statsSvg(theme, s));
+    writeFileSync(`assets/intro-${theme}.svg`, heroSvg(theme));
+    writeFileSync(`assets/pull-requests-${theme}.svg`, statsSvg(theme, s));
     writeFileSync(`assets/languages-${theme}.svg`, languagesSvg(theme, s));
   }
 

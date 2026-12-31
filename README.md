@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/crossword-dark.svg">
-  <img src="assets/crossword-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, React, MySQL, Docker, Linux and AWS">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg">
+  <img src="assets/intro-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, React, MySQL, Docker, Linux and AWS">
 </picture>
 
 I am a **software developer** focused on **backend and devops**, at a company that builds ERP software.
@@ -33,8 +33,8 @@ I am a **software developer** focused on **backend and devops**, at a company th
 ## Pull requests
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" width="100%" alt="Pull requests reviewed and opened in each of the last 24 months. The totals per year are in the table below.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pull-requests-dark.svg">
+  <img src="assets/pull-requests-light.svg" width="100%" alt="Pull requests reviewed and opened in each of the last 24 months. The totals per year are in the table below.">
 </picture>
 
 <!-- stats:en -->
