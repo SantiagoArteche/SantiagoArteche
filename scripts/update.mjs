@@ -6,7 +6,7 @@ import { heroSvg, statsSvg, languagesSvg } from "./svg.mjs";
 
 const USER = "SantiagoArteche";
 const FIRST_YEAR = 2023; // year of the first pull request
-const WINDOW = 24; // months in the chart
+const WINDOW = 24; // months kept in data/stats.json
 const DATA = "data/stats.json";
 const ARCHIVE = "data/archive.json"; // monthly totals from before the move to GitHub
 const TOKEN = process.env.METRICS_TOKEN;
@@ -116,7 +116,7 @@ function render(s) {
   mkdirSync("assets", { recursive: true });
   for (const theme of ["light", "dark"]) {
     writeFileSync(`assets/intro-${theme}.svg`, heroSvg(theme));
-    writeFileSync(`assets/pull-requests-${theme}.svg`, statsSvg(theme, s));
+    writeFileSync(`assets/activity-${theme}.svg`, statsSvg(theme, s));
     writeFileSync(`assets/languages-${theme}.svg`, languagesSvg(theme, s));
   }
 

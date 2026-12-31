@@ -33,8 +33,8 @@ I am a **software developer** focused on **backend and devops**, at a company th
 ## Pull requests
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pull-requests-dark.svg">
-  <img src="assets/pull-requests-light.svg" width="100%" alt="Pull requests reviewed and opened in each of the last 24 months. The totals per year are in the table below.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img src="assets/activity-light.svg" width="100%" alt="Pull requests reviewed and opened in each of the last 6 months. The totals per year are in the table below.">
 </picture>
 
 <!-- stats:en -->

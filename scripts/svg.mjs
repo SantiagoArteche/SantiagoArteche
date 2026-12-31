@@ -113,9 +113,12 @@ const bar = (x, y, w, h, fill) => {
   return `<path d="M${x} ${y}h${w - r}q${r} 0 ${r} ${r}v${h - 2 * r}q0 ${r} ${-r} ${r}h${r - w}z" fill="${fill}"/>`;
 };
 
+const CHART_MONTHS = 6;
+
 export function statsSvg(theme, s) {
   const t = THEMES[theme];
   const lastYear = s.months.slice(-12);
+  const months = s.months.slice(-CHART_MONTHS);
   const opened = sum(lastYear, "created");
   const reviewed = sum(lastYear, "reviewed");
   const merged = sum(lastYear, "merged");
@@ -129,7 +132,7 @@ export function statsSvg(theme, s) {
     .join("\n");
 
   const L = 36, TOP = 212, H = 170, BASE = TOP + H;
-  const peak = Math.max(1, ...s.months.flatMap((m) => [m.created, m.reviewed]));
+  const peak = Math.max(1, ...months.flatMap((m) => [m.created, m.reviewed]));
   const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((n) => peak / n <= 4) ?? 2000;
   const max = Math.ceil(peak / step) * step;
   const y = (v) => BASE - (v / max) * H;
@@ -138,24 +141,24 @@ export function statsSvg(theme, s) {
   for (let v = 0; v <= max; v += step)
     grid += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${t.line}" stroke-width="1"${v ? ' opacity=".55"' : ""}/><text x="${L - 8}" y="${y(v) + 4.5}" font-size="13" text-anchor="end" fill="${t.muted}">${v}</text>`;
 
-  const slot = (W - L) / s.months.length;
-  const BAR = 13;
+  const slot = (W - L) / months.length;
+  const BAR = 32;
   const top = {
-    reviewed: Math.max(...s.months.map((m) => m.reviewed)),
-    created: Math.max(...s.months.map((m) => m.created)),
+    reviewed: Math.max(...months.map((m) => m.reviewed)),
+    created: Math.max(...months.map((m) => m.created)),
   };
   const labelled = {
-    reviewed: s.months.findIndex((m) => m.reviewed === top.reviewed),
-    created: s.months.findIndex((m) => m.created === top.created),
+    reviewed: months.findIndex((m) => m.reviewed === top.reviewed),
+    created: months.findIndex((m) => m.created === top.created),
   };
-  const bars = s.months
+  const bars = months
     .map((m, i) => {
       const mid = L + slot * (i + 0.5);
       const [year, month] = m.month.split("-");
       const mark = (key, x, fill) =>
         column(x, y(m[key]), BAR, BASE - y(m[key]), fill) +
         (labelled[key] === i && top[key]
-          ? `<text x="${Math.min(x + BAR / 2, W - 13)}" y="${y(m[key]) - 6}" font-size="13" font-weight="600" text-anchor="middle" fill="${t.text}">${m[key]}</text>`
+          ? `<text x="${x + BAR / 2}" y="${y(m[key]) - 6}" font-size="13" font-weight="600" text-anchor="middle" fill="${t.text}">${m[key]}</text>`
           : "");
       const showYear = i === 0 || month === "01";
       return `${mark("reviewed", mid - BAR - 1, t.blue)}${mark("created", mid + 1, t.orange)}<text x="${mid}" y="${BASE + 20}" font-size="13" text-anchor="middle" fill="${t.muted}">${MONTHS[month - 1]}</text>${showYear ? `<text x="${mid}" y="${BASE + 37}" font-size="13" text-anchor="middle" fill="${t.muted}">${year}</text>` : ""}`;
@@ -165,7 +168,7 @@ export function statsSvg(theme, s) {
   const legend = `<rect x="0" y="168" width="14" height="14" rx="3" fill="${t.blue}"/><text x="21" y="180" font-size="14" fill="${t.muted}">PRs reviewed</text><rect x="126" y="168" width="14" height="14" rx="3" fill="${t.orange}"/><text x="147" y="180" font-size="14" fill="${t.muted}">PRs opened</text>`;
 
   return page(424, `Last 12 months: ${fmt(reviewed)} pull requests reviewed and ${fmt(opened)} opened`, "", `<text x="0" y="22" font-size="18" font-weight="600" fill="${t.text}">Last 12 months</text>
-<text x="0" y="148" font-size="18" font-weight="600" fill="${t.text}">Month by month, last ${s.months.length} months</text>
+<text x="0" y="148" font-size="18" font-weight="600" fill="${t.text}">Month by month, last ${CHART_MONTHS} months</text>
 ${figures}
 ${legend}
 ${grid}
