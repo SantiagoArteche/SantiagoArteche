@@ -6,13 +6,15 @@ import { heroSvg, statsSvg, languagesSvg } from "./svg.mjs";
 
 const USER = "SantiagoArteche";
 const FIRST_YEAR = 2023; // year of the first pull request
+const WINDOW = 24; // months in the chart
 const DATA = "data/stats.json";
+const ARCHIVE = "data/archive.json"; // monthly totals from before the move to GitHub
 const TOKEN = process.env.METRICS_TOKEN;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function search(kind, q, perPage = 1) {
-  const url = `https://api.github.com/search/${kind}?per_page=${perPage}&q=${encodeURIComponent(q)}`;
+async function search(kind, q, perPage = 1, page = 1) {
+  const url = `https://api.github.com/search/${kind}?per_page=${perPage}&page=${page}&q=${encodeURIComponent(q)}`;
   for (let attempt = 1; ; attempt++) {
     await sleep(2100); // the search API allows 30 requests a minute
     const res = await fetch(url, {
@@ -27,41 +29,70 @@ async function search(kind, q, perPage = 1) {
     await sleep(attempt * 15000);
   }
 }
-const count = async (kind, q) => (await search(kind, q)).total_count;
 
-const created = (range) => count("issues", `type:pr author:${USER} created:${range}`);
-const reviewed = (range) =>
-  count("issues", `type:pr reviewed-by:${USER} -author:${USER} created:${range}`);
+const day = (d) => d.toISOString().slice(0, 10);
+
+// Every pull request that matches, one by one. A search returns 1000 results at most,
+// so a period with more than that is split in two.
+async function pullRequests(q, from, to) {
+  const query = `type:pr ${q} created:${day(from)}..${day(to)}`;
+  const first = await search("issues", query, 100);
+  if (first.total_count > 1000) {
+    const middle = new Date((from.getTime() + to.getTime()) / 2);
+    const next = new Date(Date.parse(day(middle)) + 86400000);
+    return [...(await pullRequests(q, from, middle)), ...(await pullRequests(q, next, to))];
+  }
+  const items = [...first.items];
+  for (let page = 2; items.length < first.total_count; page++) {
+    const { items: more } = await search("issues", query, 100, page);
+    if (!more.length) throw new Error(`Got ${items.length} of ${first.total_count} results`);
+    items.push(...more);
+  }
+  return items;
+}
 
 async function collect() {
   const now = new Date();
-  const months = [];
-  for (let i = 11; i >= 0; i--) {
-    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
-    const month = d.toISOString().slice(0, 7);
-    months.push({ month, created: await created(month), reviewed: await reviewed(month) });
-  }
-  const years = [];
-  for (let y = now.getUTCFullYear(); y >= FIRST_YEAR; y--)
-    years.push({ year: y, created: await created(y), reviewed: await reviewed(y) });
+  const start = new Date(Date.UTC(FIRST_YEAR, 0, 1));
+  const history = new Map();
+  for (let d = start; d <= now; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)))
+    history.set(day(d).slice(0, 7), { created: 0, merged: 0, reviewed: 0 });
 
-  const since = `>=${months[0].month}-01`;
-  const merged = await count("issues", `type:pr author:${USER} is:merged created:${since}`);
-  const commits = await count("commits", `author:${USER} author-date:${since}`);
+  for (const pr of await pullRequests(`author:${USER}`, start, now)) {
+    const month = history.get(pr.created_at.slice(0, 7));
+    month.created++;
+    if (pr.pull_request.merged_at) month.merged++;
+  }
+  for (const pr of await pullRequests(`reviewed-by:${USER} -author:${USER}`, start, now))
+    history.get(pr.created_at.slice(0, 7)).reviewed++;
+  for (const { month, ...totals } of JSON.parse(readFileSync(ARCHIVE, "utf8")).months)
+    for (const key in totals) history.get(month)[key] += totals[key];
+
+  const all = [...history].map(([month, totals]) => ({ month, ...totals }));
+  const months = all.slice(-WINDOW);
+  const years = [];
+  for (let year = now.getUTCFullYear(); year >= FIRST_YEAR; year--) {
+    const rows = all.filter((m) => m.month.startsWith(`${year}-`));
+    years.push({ year, created: total(rows, "created"), reviewed: total(rows, "reviewed") });
+  }
+  const { total_count: commits } = await search(
+    "commits",
+    `author:${USER} author-date:>=${months[0].month}-01`,
+  );
 
   const repos = await search("repositories", `user:${USER} is:public`, 100);
   const byLanguage = {};
-  for (const { language } of repos.items)
+  const projects = repos.items.filter((r) => r.name !== USER); // not this repository
+  for (const { language } of projects)
     if (language) byLanguage[language] = (byLanguage[language] ?? 0) + 1;
   const languages = Object.entries(byLanguage)
     .map(([name, n]) => ({ name, repos: n }))
     .sort((a, b) => b.repos - a.repos || a.name.localeCompare(b.name));
 
   return {
-    updated: now.toISOString().slice(0, 10),
-    merged,
+    updated: day(now),
     commits,
-    publicRepos: repos.total_count,
+    publicRepos: projects.length,
     months,
     years,
     languages,
@@ -101,8 +132,8 @@ function render(s) {
     ].join("\n");
   };
   const blocks = {
-    en: `${table("en-US", { year: "Year", created: "PRs opened", reviewed: "PRs reviewed", total: "Total" })}\n\n<sub>Public and private repositories. Updated on ${s.updated}.</sub>`,
-    es: `${table("es-AR", { year: "Año", created: "PRs creadas", reviewed: "PRs revisadas", total: "Total" })}\n\n<sub>Repositorios públicos y privados. Actualizado el ${s.updated.split("-").reverse().join("/")}.</sub>`,
+    en: `${table("en-US", { year: "Year", created: "PRs opened", reviewed: "PRs reviewed", total: "Total" })}\n\n<sub>Public and private repositories, on GitHub and GitLab. Updated on ${s.updated}.</sub>`,
+    es: `${table("es-AR", { year: "Año", created: "PRs creadas", reviewed: "PRs revisadas", total: "Total" })}\n\n<sub>Repositorios públicos y privados, en GitHub y GitLab. Actualizado el ${s.updated.split("-").reverse().join("/")}.</sub>`,
   };
   let readme = readFileSync("README.md", "utf8");
   for (const [lang, text] of Object.entries(blocks)) {

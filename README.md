@@ -32,19 +32,20 @@ I am a **software developer** focused on **backend and devops**, at a company th
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" width="100%" alt="Pull requests reviewed and opened in each of the last 12 months. The totals per year are in the table below.">
+  <img src="assets/stats-light.svg" width="100%" alt="Pull requests reviewed and opened in each of the last 24 months. The totals per year are in the table below.">
 </picture>
 
 <!-- stats:en -->
 
 | Year | PRs opened | PRs reviewed |
 | :-- | --: | --: |
-| 2026 | 542 | 920 |
+| 2026 | 596 | 951 |
+| 2025 | 584 | 169 |
 | 2024 | 2 | 0 |
 | 2023 | 8 | 0 |
-| **Total** | 552 | 920 |
+| **Total** | 1,190 | 1,120 |
 
-<sub>Public and private repositories. Updated on 2026-12-30.</sub>
+<sub>Public and private repositories, on GitHub and GitLab. Updated on 2026-12-31.</sub>
 
 <!-- /stats:en -->
 
@@ -73,12 +74,13 @@ Soy **desarrollador de software**, enfocado en **backend y devops**, en una empr
 
 | Año | PRs creadas | PRs revisadas |
 | :-- | --: | --: |
-| 2026 | 542 | 920 |
+| 2026 | 596 | 951 |
+| 2025 | 584 | 169 |
 | 2024 | 2 | 0 |
 | 2023 | 8 | 0 |
-| **Total** | 552 | 920 |
+| **Total** | 1.190 | 1.120 |
 
-<sub>Repositorios públicos y privados. Actualizado el 30/12/2026.</sub>
+<sub>Repositorios públicos y privados, en GitHub y GitLab. Actualizado el 31/12/2026.</sub>
 
 <!-- /stats:es -->
 
