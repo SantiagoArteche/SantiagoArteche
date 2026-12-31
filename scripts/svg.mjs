@@ -113,15 +113,15 @@ const bar = (x, y, w, h, fill) => {
   return `<path d="M${x} ${y}h${w - r}q${r} 0 ${r} ${r}v${h - 2 * r}q0 ${r} ${-r} ${r}h${r - w}z" fill="${fill}"/>`;
 };
 
-const CHART_MONTHS = 6;
+// The period of the headline figures, the chart and the sentence in the README.
+export const PERIOD = 6;
 
 export function statsSvg(theme, s) {
   const t = THEMES[theme];
-  const lastYear = s.months.slice(-12);
-  const months = s.months.slice(-CHART_MONTHS);
-  const opened = sum(lastYear, "created");
-  const reviewed = sum(lastYear, "reviewed");
-  const merged = sum(lastYear, "merged");
+  const months = s.months.slice(-PERIOD);
+  const opened = sum(months, "created");
+  const reviewed = sum(months, "reviewed");
+  const merged = sum(months, "merged");
   const figures = [
     [fmt(reviewed), "PRs reviewed"],
     [fmt(opened), "PRs opened"],
@@ -167,8 +167,8 @@ export function statsSvg(theme, s) {
 
   const legend = `<rect x="0" y="168" width="14" height="14" rx="3" fill="${t.blue}"/><text x="21" y="180" font-size="14" fill="${t.muted}">PRs reviewed</text><rect x="126" y="168" width="14" height="14" rx="3" fill="${t.orange}"/><text x="147" y="180" font-size="14" fill="${t.muted}">PRs opened</text>`;
 
-  return page(424, `Last 12 months: ${fmt(reviewed)} pull requests reviewed and ${fmt(opened)} opened`, "", `<text x="0" y="22" font-size="18" font-weight="600" fill="${t.text}">Last 12 months</text>
-<text x="0" y="148" font-size="18" font-weight="600" fill="${t.text}">Month by month, last ${CHART_MONTHS} months</text>
+  return page(424, `Last ${PERIOD} months: ${fmt(reviewed)} pull requests reviewed and ${fmt(opened)} opened`, "", `<text x="0" y="22" font-size="18" font-weight="600" fill="${t.text}">Last ${PERIOD} months</text>
+<text x="0" y="148" font-size="18" font-weight="600" fill="${t.text}">Month by month</text>
 ${figures}
 ${legend}
 ${grid}

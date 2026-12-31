@@ -2,7 +2,7 @@
 //   node scripts/update.mjs           fetch from GitHub, then render
 //   node scripts/update.mjs --render  only render, from data/stats.json
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
-import { heroSvg, statsSvg, languagesSvg } from "./svg.mjs";
+import { PERIOD, heroSvg, statsSvg, languagesSvg } from "./svg.mjs";
 
 const USER = "SantiagoArteche";
 const FIRST_YEAR = 2023; // year of the first pull request
@@ -77,7 +77,7 @@ async function collect() {
   }
   const { total_count: commits } = await search(
     "commits",
-    `author:${USER} author-date:>=${months.at(-12).month}-01`,
+    `author:${USER} author-date:>=${months.at(-PERIOD).month}-01`,
   );
 
   const repos = await search("repositories", `user:${USER} is:public`, 100);
@@ -116,7 +116,7 @@ function render(s) {
   mkdirSync("assets", { recursive: true });
   for (const theme of ["light", "dark"]) {
     writeFileSync(`assets/intro-${theme}.svg`, heroSvg(theme));
-    writeFileSync(`assets/activity-${theme}.svg`, statsSvg(theme, s));
+    writeFileSync(`assets/reviews-${theme}.svg`, statsSvg(theme, s));
     writeFileSync(`assets/languages-${theme}.svg`, languagesSvg(theme, s));
   }
 
@@ -136,11 +136,11 @@ function render(s) {
     es: `${table("es-AR", { year: "Año", created: "PRs creadas", reviewed: "PRs revisadas", total: "Total" })}\n\n<sub>Repositorios públicos y privados, en GitHub y GitLab. Actualizado el ${s.updated.split("-").reverse().join("/")}.</sub>`,
   };
   let readme = readFileSync("README.md", "utf8");
-  const lastYear = total(s.months.slice(-12), "reviewed");
+  const reviews = total(s.months.slice(-PERIOD), "reviewed");
   for (const [lang, locale] of [["en", "en-US"], ["es", "es-AR"]]) {
     const pattern = new RegExp(`(<!-- reviews:${lang} -->).*?(<!-- /reviews:${lang} -->)`);
     if (!pattern.test(readme)) throw new Error(`README.md has no reviews:${lang} mark`);
-    readme = readme.replace(pattern, (_, open, close) => open + lastYear.toLocaleString(locale) + close);
+    readme = readme.replace(pattern, (_, open, close) => open + reviews.toLocaleString(locale) + close);
   }
   for (const [lang, text] of Object.entries(blocks)) {
     const pattern = new RegExp(`(<!-- stats:${lang} -->)[\\s\\S]*?(<!-- /stats:${lang} -->)`);

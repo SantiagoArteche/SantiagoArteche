@@ -5,7 +5,7 @@
 
 I am a **software developer** focused on **backend and devops**, at a company that builds ERP software.
 
-**What I do most is review pull requests:** <!-- reviews:en -->951<!-- /reviews:en --> of them in the last 12 months.
+**What I do most is review pull requests:** <!-- reviews:en -->771<!-- /reviews:en --> of them in the last 6 months.
 
 [Portfolio](https://portfolioarteche.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/santiago-arteche/)
 
@@ -33,8 +33,8 @@ I am a **software developer** focused on **backend and devops**, at a company th
 ## Pull requests
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" width="100%" alt="Pull requests reviewed and opened in each of the last 6 months. The totals per year are in the table below.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/reviews-dark.svg">
+  <img src="assets/reviews-light.svg" width="100%" alt="Pull requests reviewed and opened in each of the last 6 months. The totals per year are in the table below.">
 </picture>
 
 <!-- stats:en -->
@@ -70,7 +70,7 @@ I am a **software developer** focused on **backend and devops**, at a company th
 
 Soy **desarrollador de software**, enfocado en **backend y devops**, en una empresa que hace software ERP. Soy de Rosario, Argentina.
 
-**Lo que más hago es revisar pull requests:** <!-- reviews:es -->951<!-- /reviews:es --> en los últimos 12 meses.
+**Lo que más hago es revisar pull requests:** <!-- reviews:es -->771<!-- /reviews:es --> en los últimos 6 meses.
 
 ### Pull requests
 
