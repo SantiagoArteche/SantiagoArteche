@@ -24,23 +24,24 @@ ${body}
 
 // [word, row, column, direction, ink], in the order in which they are printed.
 const WORDS = [
-  ["SANTIAGO", 0, 10, "down", "me"],
-  ["SOFTWARE", 1, 3, "down", "role"],
-  ["DEVELOPER", 8, 0, "across", "role"],
-  ["TYPESCRIPT", 4, 3, "across", "stack"],
-  ["NODE", 7, 9, "across", "stack"],
-  ["AWS", 0, 8, "across", "stack"],
-  ["DOCKER", 1, 1, "down", "stack"],
-  ["POSTGRES", 1, 12, "down", "stack"],
-  ["MYSQL", 2, 7, "down", "stack"],
-  ["REACT", 6, 1, "across", "stack"],
+  ["SANTIAGO", 0, 9, "down", "me"],
+  ["SOFTWARE", 0, 0, "down", "role"],
+  ["DEVELOPER", 0, 3, "down", "role"],
+  ["TYPESCRIPT", 3, 0, "across", "stack"],
+  ["NODE", 5, 2, "across", "stack"],
+  ["AWS", 5, 9, "across", "stack"],
+  ["DOCKER", 1, 5, "down", "stack"],
+  ["LINUX", 2, 7, "down", "stack"],
+  ["MYSQL", 0, 7, "across", "stack"],
+  ["REACT", 8, 3, "across", "stack"],
 ];
+const COLUMNS = 12;
 const INKS = { me: "orange", role: "blue", stack: "aqua" };
 
 export function heroSvg(theme) {
   const t = THEMES[theme];
   const CELL = 35;
-  const X0 = W - 13 * CELL - 4;
+  const X0 = W - COLUMNS * CELL - 4;
   const Y0 = 14;
   const cells = new Map();
   const starts = new Set();

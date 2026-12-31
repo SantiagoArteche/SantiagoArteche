@@ -1,9 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/crossword-dark.svg">
-  <img src="assets/crossword-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, React, Postgres, MySQL, Docker and AWS">
+  <img src="assets/crossword-light.svg" width="100%" alt="Crossword made of the words Santiago, software, developer, TypeScript, Node, React, MySQL, Docker, Linux and AWS">
 </picture>
 
-I am a **software developer** focused on **backend and devops**, at a company that builds ERP software. I write code and review pull requests most days.
+I am a **software developer** focused on **backend and devops**, at a company that builds ERP software.
+
+**What I do most is review pull requests:** <!-- reviews:en -->951<!-- /reviews:en --> of them in the last 12 months.
 
 [Portfolio](https://portfolioarteche.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/santiago-arteche/)
 
@@ -12,19 +14,19 @@ I am a **software developer** focused on **backend and devops**, at a company th
 
 | Across | |
 | :-- | :-- |
-| **1** | Somebody else's computers, with my deploys on them. *(3)* |
+| **3** | The dolphin in my database. *(5)* |
 | **7** | JavaScript, but it tells you before production does. *(10)* |
-| **8** | My pick when a project of mine needs a face. *(5)* |
-| **9** | Where my TypeScript runs, with Nest or Express on top. *(4)* |
-| **10** | Turns coffee and unclear tickets into pull requests. *(9)* |
+| **8** | Where my TypeScript runs, with Nest or Express on top. *(4)* |
+| **9** | Somebody else's computers, with my deploys on them. *(3)* |
+| **10** | My pick when a project of mine needs a face. *(5)* |
 
 | Down | |
 | :-- | :-- |
-| **2** | The one writing this. *(8)* |
-| **3** | "It works on my machine", so we ship the machine. *(6)* |
-| **4** | What I make. It is never finished, only released. *(8)* |
-| **5** | The elephant in my database. *(8)* |
-| **6** | The other database, the one with the dolphin. *(5)* |
+| **1** | What I make. It is never finished, only released. *(8)* |
+| **2** | Opens pull requests, but reviews even more of them. *(9)* |
+| **4** | The one writing this. *(8)* |
+| **5** | "It works on my machine", so we ship the machine. *(6)* |
+| **6** | The penguin under all of my containers. *(5)* |
 
 </details>
 
@@ -37,13 +39,13 @@ I am a **software developer** focused on **backend and devops**, at a company th
 
 <!-- stats:en -->
 
-| Year | PRs opened | PRs reviewed |
+| Year | PRs reviewed | PRs opened |
 | :-- | --: | --: |
-| 2026 | 596 | 951 |
-| 2025 | 584 | 169 |
-| 2024 | 2 | 0 |
-| 2023 | 8 | 0 |
-| **Total** | 1,190 | 1,120 |
+| 2026 | 951 | 596 |
+| 2025 | 169 | 584 |
+| 2024 | 0 | 2 |
+| 2023 | 0 | 8 |
+| **Total** | 1,120 | 1,190 |
 
 <sub>Public and private repositories, on GitHub and GitLab. Updated on 2026-12-31.</sub>
 
@@ -66,19 +68,21 @@ I am a **software developer** focused on **backend and devops**, at a company th
 
 ### Sobre mí
 
-Soy **desarrollador de software**, enfocado en **backend y devops**, en una empresa que hace software ERP. Escribo código y reviso pull requests casi todos los días. Soy de Rosario, Argentina.
+Soy **desarrollador de software**, enfocado en **backend y devops**, en una empresa que hace software ERP. Soy de Rosario, Argentina.
+
+**Lo que más hago es revisar pull requests:** <!-- reviews:es -->951<!-- /reviews:es --> en los últimos 12 meses.
 
 ### Pull requests
 
 <!-- stats:es -->
 
-| Año | PRs creadas | PRs revisadas |
+| Año | PRs revisadas | PRs creadas |
 | :-- | --: | --: |
-| 2026 | 596 | 951 |
-| 2025 | 584 | 169 |
-| 2024 | 2 | 0 |
-| 2023 | 8 | 0 |
-| **Total** | 1.190 | 1.120 |
+| 2026 | 951 | 596 |
+| 2025 | 169 | 584 |
+| 2024 | 0 | 2 |
+| 2023 | 0 | 8 |
+| **Total** | 1.120 | 1.190 |
 
 <sub>Repositorios públicos y privados, en GitHub y GitLab. Actualizado el 31/12/2026.</sub>
 

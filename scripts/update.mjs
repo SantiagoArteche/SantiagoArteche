@@ -122,10 +122,10 @@ function render(s) {
 
   const table = (locale, head) => {
     const f = (n) => n.toLocaleString(locale);
-    const row = (label, r) => `| ${label} | ${f(r.created)} | ${f(r.reviewed)} |`;
+    const row = (label, r) => `| ${label} | ${f(r.reviewed)} | ${f(r.created)} |`;
     const sum = { created: total(s.years, "created"), reviewed: total(s.years, "reviewed") };
     return [
-      `| ${head.year} | ${head.created} | ${head.reviewed} |`,
+      `| ${head.year} | ${head.reviewed} | ${head.created} |`,
       "| :-- | --: | --: |",
       ...s.years.filter((y) => y.created + y.reviewed > 0).map((y) => row(y.year, y)),
       row(`**${head.total}**`, sum),
@@ -136,6 +136,12 @@ function render(s) {
     es: `${table("es-AR", { year: "Año", created: "PRs creadas", reviewed: "PRs revisadas", total: "Total" })}\n\n<sub>Repositorios públicos y privados, en GitHub y GitLab. Actualizado el ${s.updated.split("-").reverse().join("/")}.</sub>`,
   };
   let readme = readFileSync("README.md", "utf8");
+  const lastYear = total(s.months.slice(-12), "reviewed");
+  for (const [lang, locale] of [["en", "en-US"], ["es", "es-AR"]]) {
+    const pattern = new RegExp(`(<!-- reviews:${lang} -->).*?(<!-- /reviews:${lang} -->)`);
+    if (!pattern.test(readme)) throw new Error(`README.md has no reviews:${lang} mark`);
+    readme = readme.replace(pattern, (_, open, close) => open + lastYear.toLocaleString(locale) + close);
+  }
   for (const [lang, text] of Object.entries(blocks)) {
     const pattern = new RegExp(`(<!-- stats:${lang} -->)[\\s\\S]*?(<!-- /stats:${lang} -->)`);
     if (!pattern.test(readme)) throw new Error(`README.md has no stats:${lang} block`);
